@@ -1,0 +1,23 @@
+Q: What is your refund policy?
+A: You can request a refund within 14 days of receiving your order.
+
+Q: How long does shipping take?
+A: Shipping usually takes 3 to 5 business days.
+
+Q: How can I track my order?
+A: You will receive a tracking link via email once your order is shipped.
+
+Q: What payment methods do you accept?
+A: We accept credit cards, debit cards, and cash on delivery.
+
+Q: Can I cancel my order?
+A: Yes, you can cancel your order before it is shipped.
+
+Q: What should I do if I received a damaged item?
+A: Please contact support immediately with photos of the item.
+
+Q: Do you offer international shipping?
+A: Currently, we only ship داخل البلد (local shipping only).
+
+Q: How do I contact customer support?
+A: You can contact us عبر الشات أو email support@example.com

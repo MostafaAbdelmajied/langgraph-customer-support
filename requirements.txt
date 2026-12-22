@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+langchain-text-splitters
+langgraph
+chromadb
+openai
+python-dotenv
+sqlalchemy
+pymysql[rsa]
+requests

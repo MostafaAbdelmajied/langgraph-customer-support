@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Customer Support</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100">
+  <div class="flex min-h-screen items-center justify-center p-4">
+    <div class="flex h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-xl">
+      <div class="border-b bg-slate-900 px-6 py-4 text-white">
+        <h1 class="text-xl font-bold">AI Customer Support</h1>
+        <p class="text-sm text-slate-300">Ask a question and get a quick reply.</p>
+      </div>
+
+      <div id="messages" class="flex-1 space-y-4 overflow-y-auto bg-slate-50 p-4">
+        <div class="max-w-[80%] rounded-2xl bg-white p-3 text-sm text-slate-700 shadow">
+          Hello! Ask me about refunds, shipping, or payments.
+        </div>
+      </div>
+
+      <form id="chat-form" class="flex gap-3 border-t bg-white p-4">
+        <input
+          id="query"
+          type="text"
+          placeholder="Type your message..."
+          class="flex-1 rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-slate-500"
+          required
+        />
+        <button
+          type="submit"
+          class="rounded-xl bg-slate-900 px-5 py-3 font-medium text-white transition hover:bg-slate-700"
+        >
+          Send
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("chat-form");
+    const input = document.getElementById("query");
+    const messages = document.getElementById("messages");
+
+    function addMessage(text, sender) {
+      const wrapper = document.createElement("div");
+      wrapper.className = sender === "user" ? "flex justify-end" : "flex justify-start";
+
+      const bubble = document.createElement("div");
+      bubble.className =
+        sender === "user"
+          ? "max-w-[80%] rounded-2xl bg-blue-600 p-3 text-sm text-white shadow"
+          : "max-w-[80%] rounded-2xl bg-white p-3 text-sm text-slate-700 shadow";
+      bubble.textContent = text;
+
+      wrapper.appendChild(bubble);
+      messages.appendChild(wrapper);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const query = input.value.trim();
+      if (!query) return;
+
+      addMessage(query, "user");
+      input.value = "";
+
+      try {
+        const response = await fetch("/chat", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ query }),
+        });
+
+        const data = await response.json();
+        addMessage(data.response || "No response received.", "ai");
+      } catch (error) {
+        addMessage("Could not connect to the server.", "ai");
+      }
+    });
+  </script>
+</body>
+</html>

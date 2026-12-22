@@ -1,0 +1,14 @@
+Customer: I didn’t receive my order yet.
+Support: We’re sorry for the delay. Please share your order ID.
+
+Customer: The product arrived damaged.
+Support: We apologize. Please send photos so we can assist you.
+
+Customer: Nobody is responding to my emails!
+Support: We understand your frustration. Your issue will be escalated.
+
+Customer: I want a refund NOW.
+Support: We will process your refund request immediately.
+
+Customer: This is the worst service ever.
+Support: We're really sorry to hear that. Let me escalate this for you.
